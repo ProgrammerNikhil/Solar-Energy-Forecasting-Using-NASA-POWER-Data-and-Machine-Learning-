@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+    
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <title>Portfolio Website</title>
+</head>
+<body>
+  <canvas id="canvas"></canvas>
+  <header>
+        <a href="#" class="logo">Nikhil Patel</a>
+        <nav>
+            <a href="#home"> Home</a>
+            <a href="#Introduction" >Introduction</a>
+            <a href="#prototype">prototype</a>
+            <a href="#dataset" >tools and data</a>   
+            <a href="#Contacts" >Contact</a>
+        </nav>
+    </header>
+<section class="home" id="home">
+        <div class="home-content">
+            <h1>Hi, I'm <span>Nikhil Patel</span></h1>
+            <h3 class="typing-text"> Green Methodologies. clean 
+development mechanisms (CDM),  
+concept of environmental impact 
+assessment, <span></span></h3>
+            <p>This project uses a solar energy prediction dataset that contains important environmental and technical parameters affecting solar power generation. The dataset includes surface pressure, precipitation levels, panel efficiency, panel wattage, panel area, temperature coefficient, performance ratio, inverter efficiency, and temperature factor. These features help the model understand how weather conditions and panel characteristics influence the final energy output. For building the prediction system, several tools and technologies were used. Python served as the core programming language, while NumPy and Pandas were used for numerical calculations and data preprocessing. Scikit-Learn was used to train the machine learning regression model, and Pickle helped in saving and loading the trained model. Flask was used to create a lightweight web interface where users can input values and instantly get predictions. Finally, HTML, CSS, and JavaScript were used to design a clean, user-friendly frontend for a smooth user experience.</p>
+            <div class="social-icons">
+                <a href="https://www.linkedin.com/in/nikhil-patel-1394032a4/"><i class="fa-brands fa-linkedin"></i></a>
+                <a href="https://github.com/ProgrammerNikhil"><i class="fa-brands fa-github"></i></a>
+                <a href="https://x.com/patel_nikhil14"><i class="fa-brands fa-x-twitter"></i></a>
+                <a href="https://www.instagram.com/patel_nikhil_2005/"><i class="fa-brands fa-instagram"></i></a>
+            </div>
+            <a href="" download class="btn">
+                <button>download projectfile</button>
+              </a>   
+        </div>
+</section>
+
+<div id="Introduction" class="section">
+    <h2>Project Introduction</h2>
+
+    <p>
+        The <strong>Solar Energy Forecasting System</strong> is an intelligent web-based application designed 
+        to estimate hourly solar power generation using real-world meteorological data. This project integrates 
+        <strong>NASA POWER satellite data</strong> with actual <strong>Adani Solar AS-460 panel specifications</strong>, 
+        making the predictions accurate, practical, and industry-oriented.
+    </p>
+
+    <p>
+        Solar energy output depends on various environmental factors such as temperature, humidity, cloud cover, 
+        wind speed, irradiance, and rainfall. This system automatically processes these parameters and applies 
+        a hybrid modeling approach that combines:
+    </p>
+
+    <ul>
+        <li><strong>Physics-based solar power equations</strong> for realistic energy calculation</li>
+        <li><strong>Machine Learning regression models</strong> for accurate forecasting</li>
+        <li><strong>Real PV system parameters</strong> like panel efficiency, area, inverter efficiency & PR</li>
+    </ul>
+
+    <p>
+        Users can upload their own CSV datasets or manually input weather values to get solar energy predictions 
+        tailored to their location. The system performs:
+    </p>
+
+    <ul>
+        <li>Automatic data cleaning and preprocessing</li>
+        <li>Feature engineering (Cloud Cover, Temp Factor, Season Mapping)</li>
+        <li>Energy output estimation (Wh & kWh)</li>
+        <li>Model inference and result visualization</li>
+    </ul>
+
+    <p>
+        This tool helps engineers, students, researchers, and energy professionals understand how environmental 
+        conditions affect renewable power generation. It can be used for:
+    </p>
+
+
+    <p>
+        By combining scientific accuracy with machine learning intelligence, this project demonstrates a modern 
+        and scalable solution for future energy forecasting and sustainability applications.
+    </p>
+</div>
+<!-- from start -->
+
+ <div id="prototype" class="section">
+    <h2>Solar Energy Prediction</h2>
+    <p>Enter the required parameters below to predict the hourly solar energy output (in kWh).</p>
+
+    <form id="predictionForm" class="grid-form" action="/predict" method="POST">
+
+    <div class="form-group">
+        <label>Year</label>
+        <input type="number" name="YEAR" required>
+    </div>
+
+    <div class="form-group">
+        <label>Month</label>
+        <input type="number" name="Month" required>
+    </div>
+
+    <div class="form-group">
+        <label>Day</label>
+        <input type="number" name="Day" required>
+    </div>
+
+    <div class="form-group">
+        <label>Hour</label>
+        <input type="number" name="Hour" required>
+    </div>
+
+    <div class="form-group">
+        <label>Temperature (°C)</label>
+        <input type="number" step="0.01" name="Temprature" required>
+    </div>
+
+    <div class="form-group">
+        <label>Humidity (%)</label>
+        <input type="number" step="0.01" name="Humidity" required>
+    </div>
+
+    <div class="form-group">
+        <label>Wind Speed (m/s)</label>
+        <input type="number" step="0.01" name="Wind_speed" required>
+    </div>
+
+    <div class="form-group">
+        <label>CLRSKY Surface (Wh/m²)</label>
+        <input type="number" step="0.01" name="CLRSKY_Surface" required>
+    </div>
+
+    <div class="form-group">
+        <label>ALLSKY Surface (Wh/m²)</label>
+        <input type="number" step="0.01" name="ALLSKY_Surface" required>
+    </div>
+
+    <div class="form-group">
+        <label>Surface Pressure (kPa)</label>
+        <input type="number" step="0.01" name="Surface_pressure" required>
+    </div>
+
+    <div class="form-group">
+        <label>Rainfall (mm/hr)</label>
+        <input type="number" step="0.01" name="PRECTOTCORR" required>
+    </div>
+
+    <div class="form-group">
+        <label>Panel Efficiency</label>
+        <input type="number" step="0.0001" name="Panel_Efficiency" value="0.2062" required>
+    </div>
+
+    <div class="form-group">
+        <label>Panel Wattage (W)</label>
+        <input type="number" name="Panel_Wattage" value="460" required>
+    </div>
+
+    <div class="form-group">
+        <label>Panel Area (m²)</label>
+        <input type="number" step="0.01" name="Panel_Area_m2" value="2.21" required>
+    </div>
+
+    <div class="form-group">
+        <label>Temp Coefficient</label>
+        <input type="number" step="0.0001" name="Temp_Coeff" value="-0.0035" required>
+    </div>
+
+    <div class="form-group">
+        <label>Performance Ratio</label>
+        <input type="number" step="0.01" name="Performance_Ratio" value="0.85" required>
+    </div>
+
+    <div class="form-group">
+        <label>Inverter Efficiency</label>
+        <input type="number" step="0.01" name="Inverter_Efficiency" value="0.97" required>
+    </div>
+
+    <div class="form-group">
+        <label>Temp Factor</label>
+        <input type="number" step="0.01" name="Temp_factor" required>
+    </div>
+
+    <button type="submit" class="predict-btn">Predict Energy</button>
+
+</form>
+
+
+     <div id="resultBox" class="result-box">
+        <h3>Predicted Energy Output:</h3>
+       <p id="resultValue">{{ result if result else "--" }} kWh</p>
+
+    </div>
+</div>
+
+
+  <div id ="dataset" class="info-box">
+    <h2>Dataset Used</h2>
+    <p>
+        Is project me solar power prediction ke liye dataset use kiya gaya hai jisme 
+        weather conditions aur solar panel ke technical parameters include hote hain.
+    </p>
+
+    <ul>
+        <li><strong>Surface Pressure</strong> – Weather aur irradiance indicator.</li>
+        <li><strong>PRECTOTCORR</strong> – Rainfall/cloud cover ka effect.</li>
+        <li><strong>Panel Efficiency</strong> – Panel ki actual efficiency.</li>
+        <li><strong>Panel Wattage</strong> – Rated power capacity.</li>
+        <li><strong>Panel Area (m²)</strong> – Energy generate karne ka area.</li>
+        <li><strong>Temperature Coefficient</strong> – Heat rise ka impact.</li>
+        <li><strong>Performance Ratio</strong> – System quality measure.</li>
+        <li><strong>Inverter Efficiency</strong> – DC to AC conversion loss.</li>
+        <li><strong>Temperature Factor</strong> – Temp ka final effect.</li>
+    </ul>
+
+    <h2>Tools Used</h2>
+    <ul>
+        <li><strong>Python</strong> – Backend & ML training.</li>
+        <li><strong>NumPy</strong> – Numerical calculations.</li>
+        <li><strong>Pandas</strong> – Data cleaning & handling.</li>
+        <li><strong>Scikit-Learn</strong> – Regression ML models.</li>
+        <li><strong>Pickle</strong> – Model save/load.</li>
+        <li><strong>Flask</strong> – Web application.</li>
+        <li><strong>HTML/CSS</strong> – UI/UX design.</li>
+        <li><strong>JavaScript</strong> – Smooth interactions.</li>
+    </ul>
+</div>
+    <div id="Contacts" class="section">
+    <h2>Contact Me</h2>
+    <p>
+        I’d love to connect! If you have any project ideas, collaboration opportunities, 
+        or questions, feel free to reach out to me through the details below.
+    </p>
+
+    <div class="contact-details">
+        <p><strong>Email:</strong> nikhilpatel14072005@gmail.com</p>
+        <p><strong>Phone:</strong> +91 9818978714 </p>
+        <p><strong>Location:</strong> Delhi, India</p>
+    </div>
+</div>
+
+</body>
+</html>
